@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Chatbot</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>AI Task Chatbot</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="message"
+            placeholder="Describe your issue..."
+            required
+        ></textarea>
+
+        <button type="submit">
+
+            Generate Task
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

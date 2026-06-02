@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            overflow:hidden;
+
+            background:linear-gradient(-45deg,#111827,#1f2937,#374151,#f59e0b);
+
+            background-size:400% 400%;
+
+            animation:bgMove 10s ease infinite;
+        }
+
+        .container{
+
+            text-align:center;
+
+            color:white;
+
+            animation:fadeUp 1.5s ease;
+        }
+
+        .logo{
+
+            font-size:90px;
+
+            animation:float 3s ease-in-out infinite;
+        }
+
+        h1{
+
+            font-size:70px;
+
+            margin-top:10px;
+
+            margin-bottom:15px;
+
+            text-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        p{
+
+            font-size:24px;
+
+            margin-bottom:40px;
+
+            opacity:0.95;
+        }
+
+        .btn{
+
+    display:inline-block;
+
+    padding:20px 50px;
+
+    background:white;
+
+    color:#ff6600;
+
+    text-decoration:none;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    border-radius:60px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:all 0.4s ease;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+    animation:pulseBtn 2s infinite;
+}
+
+.btn:hover{
+
+    transform:translateY(-8px) scale(1.08);
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.btn::before{
+
+    content:'';
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+
+    transition:0.8s;
+}
+
+.btn:hover::before{
+
+    left:100%;
+}
+
+@keyframes pulseBtn{
+
+    0%{
+
+        box-shadow:0 0 0 0 rgba(255,255,255,0.6);
+    }
+
+    70%{
+
+        box-shadow:0 0 0 20px rgba(255,255,255,0);
+    }
+
+    100%{
+
+        box-shadow:0 0 0 0 rgba(255,255,255,0);
+    }
+}
+        .circle{
+
+            position:absolute;
+
+            border-radius:50%;
+
+            background:rgba(255,255,255,0.15);
+
+            animation:floatCircle 10s linear infinite;
+        }
+
+        .c1{
+            width:200px;
+            height:200px;
+            left:10%;
+            top:20%;
+        }
+
+        .c2{
+            width:300px;
+            height:300px;
+            right:10%;
+            bottom:10%;
+        }
+
+        .c3{
+            width:120px;
+            height:120px;
+            left:70%;
+            top:15%;
+        }
+
+        @keyframes bgMove{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        @keyframes fadeUp{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(40px);
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(-15px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes floatCircle{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-40px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<div class="container">
+
+    <div class="logo">📋</div>
+
+    <h1>Task Manager</h1>
+
+    <p>Task Tracking & AI Query Management System</p>
+
+    <a href="/dashboard" class="btn">
+    🚀 Launch Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

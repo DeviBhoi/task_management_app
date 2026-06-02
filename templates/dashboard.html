@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Task Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Task Manager</h2>
+
+        <a href="/dashboard">
+    <span class="menu-icon">📊</span>
+    Dashboard
+</a>
+
+<a href="/create-task">
+    <span class="menu-icon">➕</span>
+    Create Task
+</a>
+
+<a href="/tasks">
+    <span class="menu-icon">📋</span>
+    View Tasks
+</a>
+
+<a href="http://127.0.0.1:5001/dashboard" target="_blank">
+    <span class="menu-icon">🤖</span>
+    Hindalco AI Chatbot
+</a>
+
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <h1>Task Management Dashboard</h1>
+
+        <!-- ALERT SECTION -->
+
+        {% if alerts %}
+
+        <div class="alert-container">
+
+            {% for alert in alerts %}
+
+            <div class="alert-box">
+
+                {{ alert }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        <!-- DASHBOARD CARDS -->
+
+        
+
+<div class="cards">
+
+    <!-- Total Tasks -->
+
+    <a href="/tasks" class="card-link">
+        <div class="card total-card">
+
+            <div class="card-icon">📋</div>
+
+            <div class="card-content">
+                <h2>Total Tasks</h2>
+                <p>{{ total_tasks }}</p>
+            </div>
+
+        </div>
+    </a>
+
+    <!-- Pending -->
+
+    <a href="/tasks?status_filter=Pending" class="card-link">
+        <div class="card pending-card">
+
+            <div class="card-icon">⏳</div>
+
+            <div class="card-content">
+                <h2>Pending</h2>
+                <p>{{ pending_tasks }}</p>
+            </div>
+
+        </div>
+    </a>
+
+    <!-- Completed -->
+
+    <a href="/tasks?status_filter=Completed" class="card-link">
+        <div class="card completed-card">
+
+            <div class="card-icon">✅</div>
+
+            <div class="card-content">
+                <h2>Completed</h2>
+                <p>{{ completed_tasks }}</p>
+            </div>
+
+        </div>
+    </a>
+
+    <!-- Overdue -->
+
+    <a href="/tasks?status_filter=Overdue" class="card-link">
+        <div class="card overdue-card">
+
+            <div class="card-icon">⚠️</div>
+
+            <div class="card-content">
+                <h2>Overdue</h2>
+                <p>{{ overdue_tasks }}</p>
+            </div>
+
+        </div>
+    </a>
+
+</div>
+
+        <!-- =========================
+        TASK ANALYTICS
+        ========================= -->
+
+        <div class="analytics-section">
+
+            <!-- CHART CARD -->
+
+            <div class="chart-card">
+
+                <h2>📊 Task Analytics</h2>
+
+                <div class="chart-container">
+                    <canvas id="taskChart"></canvas>
+            </div>
+
+            </div>
+
+            <!-- PROGRESS CARD -->
+
+            <div class="progress-card">
+
+                <h2>📈 Progress</h2>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+     style="width: {{ completed_tasks * 100 // total_tasks if total_tasks > 0 else 0 }}%;">
+
+    {{ completed_tasks * 100 // total_tasks if total_tasks > 0 else 0 }}%
+
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+CHART JS
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('taskChart');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+
+            'Pending',
+            'Completed',
+            'Overdue'
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ pending_tasks }},
+                {{ completed_tasks }},
+                {{ overdue_tasks }}
+            ],
+
+            backgroundColor: [
+
+                '#ff9800',
+                '#4caf50',
+                '#f44336'
+            ],
+
+            borderWidth: 3,
+
+            hoverOffset: 20
+        }]
+    },
+
+    options: {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom'
+            }
+        },
+
+        animation: {
+
+            animateRotate: true,
+
+            animateScale: true
+        }
+    }
+});
+
+</script>
+
+</body>
+
+
+

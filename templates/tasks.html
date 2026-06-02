@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>All Tasks</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="tasks-container">
+
+    <h1>All Tasks</h1>
+
+    <!-- SEARCH + FILTER FORM -->
+
+    <form method="GET"
+          action="/tasks"
+          class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search tasks..."
+            value="{{ search_query }}"
+        >
+
+        <select name="status_filter">
+
+            <option value="">Filter Status</option>
+
+            <option value="Pending">Pending</option>
+
+            <option value="Completed">Completed</option>
+
+            <option value="Overdue">Overdue</option>
+
+        </select>
+
+        <select name="priority_filter">
+
+            <option value="">Filter Priority</option>
+
+            <option value="High">High</option>
+
+            <option value="Medium">Medium</option>
+
+            <option value="Low">Low</option>
+
+        </select>
+
+        <button type="submit">
+
+            Apply
+
+        </button>
+
+    </form>
+
+    <!-- TASK TABLE -->
+
+    <table class="task-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Title</th>
+
+                <th>Description</th>
+
+                <th>Assigned To</th>
+
+                <th>Created Date</th>
+
+                <th>Due Date</th>
+
+                <th>Priority</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for task in tasks %}
+
+            <tr>
+
+                <td>{{ task[0] }}</td>
+
+                <td>{{ task[1] }}</td>
+
+                <td>{{ task[2] }}</td>
+
+                <td>👤 {{ task[6] }}</td>
+                <td>{{ task[8] }}</td>
+                <td>{{ task[3] }}</td>
+                <td>
+
+                    <span class="priority">
+
+                        {{ task[4] }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    {% if task[5] == "Overdue" %}
+
+                        <span class="overdue">
+
+                            🔴 Overdue
+
+                        </span>
+
+                    {% elif task[5] == "Completed" %}
+
+                        <span class="completed-status">
+
+                            🟢 Completed
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status">
+
+                            🟡 Pending
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if task[5] != "Completed" %}
+
+                        <a class="edit-btn"
+                           href="/edit-task/{{ task[0] }}">
+
+                            Edit
+
+                        </a>
+
+                        {% if task[7] == 1 %}
+
+                            <a class="deactivate-btn"
+                               href="/toggle-task/{{ task[0] }}">
+
+                                Deactivate
+
+                            </a>
+
+                        {% else %}
+
+                            <a class="activate-btn"
+                               href="/toggle-task/{{ task[0] }}">
+
+                                Activate
+
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="completed-lock">
+
+                            🔒 Locked
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    
+
+        
+
+    </div>
+
+</div>
+
+</body>
+
+
